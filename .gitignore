@@ -17,3 +17,7 @@ xcuserdata/
 *.mobileprovision
 *.key
 *.pem
+
+# Only the selected 2.1 installers are tracked.
+!/Release-Candidates-2.1/Turzx-Studio-2.1.dmg
+!/Release-Candidates-2.1/Turzx-Studio-2.1.zip

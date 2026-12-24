@@ -12,9 +12,18 @@ A native macOS monitor and visual layout editor for the **TURZX 3.5-inch Rev. A*
 - Portrait display, 320 × 480 pixels, USB VID:PID `1A86:5722`. Other revisions are unverified.
 - The app includes libusb. No Python environment, web server or administrator access is required to run it.
 
+### Tested hardware
+
+| Mac | Memory | Result reported on the physical display |
+| --- | ---: | --- |
+| Mac mini (M5 Pro) | 64 GB | Display connected and updated successfully. |
+| MacBook (M4) | 16 GB | Display detected through a USB-C adapter with a USB-A hub. Hardware details and readings appeared correctly. |
+
+**USB troubleshooting.** If the display stays dark over a direct USB-C connection, try a USB-C hub with a USB-A port and a data-capable USB cable. This worked on the M4 MacBook after the direct connection failed. The cause of the direct connection issue is still unknown. Check **USB detected**, choose **Start monitor**, then look for a recent **Last USB update** in **Diagnostics**.
+
 ## Using the app
 
-1. If a release is available, download its DMG and verify its SHA-256 checksum. Open the image and drag Turzx Studio into Applications. Local builds use ad hoc signing and are not notarized. macOS may block them.
+1. Download the [2.1 DMG](Release-Candidates-2.1/Turzx-Studio-2.1.dmg) and verify it against [SHA256.txt](Release-Candidates-2.1/SHA256.txt). Open the image and drag Turzx Studio into Applications. Local builds use ad hoc signing and are not notarized. macOS may block them.
 2. Connect the display and quit other applications that write to it. Choose **Start monitor**. Check **Diagnostics** for the last USB transfer.
 3. Choose **Edit layout** and open **Profiles** to start with Classic, Performance or Storage. Drag elements to move them, resize cards from the corner and choose **Save and apply**.
 4. Use **File** in the editor to import or export JSON. **Quit** with Command-Q to stop the menu bar process.
@@ -42,7 +51,7 @@ The tests exercise JSON validation, profile persistence, undo, backup, rendering
 
 ## Packaging
 
-Run `bash Scripts/package.sh` after testing. The DMG, ZIP and SHA256.txt go into Releases/. Keep them out of source control. Review [third-party notices](THIRD_PARTY_LICENSES.md) and signing before distribution.
+Run `bash Scripts/package.sh` after testing. The DMG, ZIP and SHA256.txt go into Releases/. Generated builds are ignored. The [2.1 release candidate folder](Release-Candidates-2.1/) contains the selected DMG, ZIP and checksums. Run `shasum -a 256 -c SHA256.txt` from that folder to check both downloads. Review [third-party notices](THIRD_PARTY_LICENSES.md) and signing before distribution.
 
 ## License and credits
 
